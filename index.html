@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#090923">
+  <meta name="description" content="在霓虹夜市瞄准弹珠、救球连击、收集遗物，挑战五位夜市首领。">
+  <title>霓虹夜市弹珠 · Neon Night Market Pinball</title>
+  <link rel="icon" href="assets/b1.webp">
+  <link rel="preload" as="image" href="assets/cover.webp">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></symbol>
+      <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+      <symbol id="bars" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="4.5"/></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" stroke-width="3"/></symbol>
+      <symbol id="medal" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 01-10 0V4zm0 2H3c0 5 1 6 5 6m9-6h4c0 5-1 6-5 6m-4 3v4m-4 1h8"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C10 4 6 4 2 4v14c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2v14"/></symbol>
+      <symbol id="cards" viewBox="0 0 24 24"><rect x="9" y="3" width="12" height="17" rx="2"/><path d="m5 6-3 1 3 14 4-1m6-12-2.5 3.5L15 15l2.5-3.5Z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" stroke-width="3"/></symbol>
+      <symbol id="fire" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 0c1 7-4 7-2 13 2-1 4-3 5-6 9 9 3 16-3 16 3-2 2-6 0-8 0 3-4 4-2 8C1 21 1 14 6 7c0 3 1 4 2 4-1-6 3-6 5-11"/></symbol>
+      <symbol id="aimhand" viewBox="0 0 24 24"><path d="M10 14V5a1.7 1.7 0 013.4 0v5l6 2q2 .7 1.5 3L19 21H10l-6-7q-1-3 2-2l4 2ZM6 8a6 6 0 1111 0" stroke-width="1.7"/></symbol>
+      <symbol id="bolt" viewBox="0 0 24 24"><path d="M12 2h7l-5 8h6L8 23l2-10H4Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6" stroke-width="3"/></symbol>
+    </defs>
+  </svg>
+  <div class="viewport">
+    <main id="game" data-mode="title" aria-label="霓虹夜市弹珠">
+      <section id="title" aria-label="标题页">
+        <h1 class="sr">霓虹夜市弹珠</h1>
+        <div class="poster"></div>
+        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+        <div class="record"><svg><use href="#medal"/></svg>最高分 <b id="record">0</b></div>
+        <div class="welcome">
+          <button class="primary" id="start"><i></i>开始游戏<i></i></button>
+          <nav><button data-open="guide"><svg><use href="#book"/></svg>玩法指南</button><em></em><button data-open="album"><svg><use href="#cards"/></svg>遗物图鉴</button></nav>
+          <div id="best"></div>
+        </div>
+      </section>
+      <section id="table" hidden>
+        <div class="alley"></div>
+        <canvas id="arena" width="780" height="1688" aria-label="弹珠台。拖动瞄准，松手发射。"></canvas>
+        <div class="hud">
+          <div class="status">
+            <div class="level"><div id="stage"></div><div id="steps"></div></div>
+            <div class="scores"><div><b id="score">0</b><span id="target"></span></div><div class="meter"><i id="progress"></i></div></div>
+            <div class="lives"><i class="marble"></i><b id="stock">×5</b></div>
+            <button class="round" id="pause" aria-label="暂停游戏"><svg><use href="#bars"/></svg></button>
+          </div>
+          <div class="secondary">
+            <div class="combo"><b id="count">0</b> 连击</div>
+            <b id="mult">×1.0</b>
+            <div id="fever"><svg><use href="#fire"/></svg>FEVER</div>
+            <div class="meter heat"><i id="energy"></i></div>
+          </div>
+        </div>
+        <div id="held"></div>
+        <div id="hint"><svg><use href="#aimhand"/></svg><span>拖动瞄准，松手发射</span></div>
+        <div id="deck">
+          <button id="left" class="pad" aria-label="左挡板"><span><svg><use href="#bolt"/></svg>左挡板</span></button>
+          <button id="right" class="pad" aria-label="右挡板"><span>右挡板<svg><use href="#bolt"/></svg></span></button>
+        </div>
+      </section>
+      <section id="shop" class="full" hidden>
+        <div class="shop-top">
+          <div class="cleared"><svg><use href="#check"/></svg><span id="cleared"></span></div>
+          <h2>夜市黑市</h2>
+          <div id="shop-sub">三选一 · 带走一件遗物</div>
+        </div>
+        <div id="options"></div>
+        <div id="next"></div>
+      </section>
+      <section id="summary" class="full" hidden></section>
+      <button id="volume" class="round" aria-label="静音"><svg><use href="#loud"/></svg></button>
+      <section id="modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="window">
+          <button id="close" class="round" aria-label="关闭"><svg><use href="#x"/></svg></button>
+          <h2 id="modal-title"></h2>
+          <div id="content"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="./game.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./draw.js"></script>
+  <script src="./ui.js"></script>
+</body>
+</html>
